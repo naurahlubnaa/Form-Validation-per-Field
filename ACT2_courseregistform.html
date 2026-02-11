@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Registration</title>
+</head>
+<body>
+<h2>Course Registration</h2>
+
+<form id="courseForm">
+<p>
+<label>Student Name:</label><br>
+<input type="text" id="studentName"><br>
+<small id="nameError" style="color:red;"></small>
+</p>
+
+<p>
+<label>Course:</label><br>
+<input type="radio" name="course" value="Web"> Web Programming
+<input type="radio" name="course" value="Design"> Graphic Design<br>
+<small id="courseError" style="color:red;"></small>
+</p>
+
+<p>
+<label>Schedule:</label><br>
+<input type="checkbox" class="schedule" value="Mon"> Monday
+<input type="checkbox" class="schedule" value="Tue"> Tuesday
+<input type="checkbox" class="schedule" value="Wed"> Wednesday
+<input type="checkbox" class="schedule" value="Thu"> Thursday
+<input type="checkbox" class="schedule" value="Fri"> Friday
+<input type="checkbox" class="schedule" value="Sat"> Saturday<br>
+<small id="scheduleError" style="color:red;"></small>
+</p>
+
+<button type="submit">Register</button>
+</form>
+<p id="output"></p>
+<script>
+document.getElementById("courseForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Ambil data
+    const name = document.getElementById("studentName").value.trim();
+    const course = document.querySelector('input[name="course"]:checked');
+    const schedules = document.querySelectorAll(".schedule:checked");
+
+    // Elemen error
+    const nameError = document.getElementById("nameError");
+    const courseError = document.getElementById("courseError");
+    const scheduleError = document.getElementById("scheduleError");
+
+    // Reset pesan error
+    nameError.textContent = "";
+    courseError.textContent = "";
+    scheduleError.textContent = "";
+
+    let isValid = true;
+
+    // Validasi nama
+    if (name === "") {
+        nameError.textContent = "Student name must be filled!";
+        isValid = false;
+    }
+
+    // Validasi course
+    if (!course) {
+        courseError.textContent = "Please select a course!";
+        isValid = false;
+    }
+
+    // Validasi jadwal
+    if (schedules.length === 0) {
+        scheduleError.textContent = "Please select at least one schedule!";
+        isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Gabungkan jadwal
+    let scheduleList = [];
+    schedules.forEach(item => scheduleList.push(item.value));
+
+    // Output hasil
+    document.getElementById("output").innerHTML = `
+        <strong>Registration Successful!</strong><br>
+        Name: ${name}<br>
+        Course: ${course.value}<br>
+        Schedule: ${scheduleList.join(", ")}
+    `;
+});
+</script>
+</body>
+</html>
